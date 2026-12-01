@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#1f2328">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
+    </marker>
+  </defs>
+  <rect width="960" height="470" fill="#ffffff"/>
+
+  <!-- Domain bands -->
+  <rect x="10" y="14" width="170" height="400" rx="8" fill="#eef7ee" stroke="#4a8f57"/>
+  <text x="95" y="36" text-anchor="middle" font-weight="600" fill="#2f6b3c">clk1 · 14.1 ns</text>
+  <rect x="270" y="14" width="430" height="400" rx="8" fill="#eef4fb" stroke="#4a78b5"/>
+  <text x="485" y="36" text-anchor="middle" font-weight="600" fill="#2f5a8f">clk2 · 10.1 ns</text>
+  <rect x="790" y="14" width="160" height="400" rx="8" fill="#fdf3e7" stroke="#b07a2f"/>
+  <text x="870" y="36" text-anchor="middle" font-weight="600" fill="#8a5a17">clk3 · 3.1–20.7 ns</text>
+
+  <!-- clk1 -->
+  <text x="20" y="96" font-size="12">in_data</text>
+  <path d="M 40 104 V 124" stroke="#57606a" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+  <rect x="25" y="126" width="140" height="70" rx="6" fill="#ffffff" stroke="#4a8f57"/>
+  <text x="95" y="152" text-anchor="middle" font-weight="600">Input buffer</text>
+  <text x="95" y="170" text-anchor="middle" font-size="11" fill="#57606a">16 × 32-bit,</text>
+  <text x="95" y="184" text-anchor="middle" font-size="11" fill="#57606a">1 word per handshake</text>
+
+  <!-- Handshake -->
+  <rect x="190" y="96" width="70" height="130" rx="6" fill="#ffffff" stroke="#8c959f" stroke-dasharray="4 3"/>
+  <text x="225" y="120" text-anchor="middle" font-weight="600" font-size="12">Handshake</text>
+  <text x="225" y="138" text-anchor="middle" font-size="11" fill="#57606a">sreq →</text>
+  <text x="225" y="152" text-anchor="middle" font-size="11" fill="#57606a">2-FF sync</text>
+  <text x="225" y="172" text-anchor="middle" font-size="11" fill="#57606a">← dack</text>
+  <text x="225" y="186" text-anchor="middle" font-size="11" fill="#57606a">2-FF sync</text>
+  <text x="225" y="208" text-anchor="middle" font-size="11" fill="#57606a">data held</text>
+  <path d="M 165 160 H 188" stroke="#57606a" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+  <path d="M 260 160 H 288" stroke="#57606a" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+
+  <!-- clk2 core -->
+  <rect x="290" y="120" width="120" height="80" rx="6" fill="#ffffff" stroke="#4a78b5"/>
+  <text x="350" y="146" text-anchor="middle" font-weight="600">Coefficients</text>
+  <text x="350" y="164" text-anchor="middle" font-size="12">128 × 16-bit</text>
+  <text x="350" y="182" text-anchor="middle" font-size="11" fill="#57606a">register array</text>
+
+  <rect x="440" y="60" width="240" height="250" rx="8" fill="#dbe7f5" stroke="#4a78b5"/>
+  <text x="560" y="80" text-anchor="middle" font-weight="600" fill="#2f5a8f">Butterfly unit (one, reused)</text>
+
+  <rect x="455" y="92" width="210" height="42" rx="5" fill="#ffffff" stroke="#4a78b5"/>
+  <text x="560" y="110" text-anchor="middle" font-size="12" font-weight="600">1  Fetch x[j+ht], twiddle</text>
+  <text x="560" y="126" text-anchor="middle" font-size="11" fill="#57606a">128 hard-wired twiddle constants</text>
+
+  <rect x="455" y="146" width="210" height="42" rx="5" fill="#ffffff" stroke="#4a78b5"/>
+  <text x="560" y="164" text-anchor="middle" font-size="12" font-weight="600">2  Multiply 16 × 14</text>
+  <text x="560" y="180" text-anchor="middle" font-size="11" fill="#57606a">product register</text>
+
+  <rect x="455" y="200" width="210" height="96" rx="5" fill="#ffffff" stroke="#4a78b5"/>
+  <text x="560" y="218" text-anchor="middle" font-size="12" font-weight="600">3  Montgomery reduce + butterfly</text>
+  <text x="560" y="236" text-anchor="middle" font-size="11" fill="#57606a">y = x·Q′ mod 2¹⁶</text>
+  <text x="560" y="250" text-anchor="middle" font-size="11" fill="#57606a">z = (x + y·Q) / 2¹⁶,  −Q if z ≥ Q</text>
+  <text x="560" y="268" text-anchor="middle" font-size="11" fill="#57606a">x[j] ± v  mod Q,  write both back</text>
+  <text x="560" y="284" text-anchor="middle" font-size="11" fill="#57606a">Q = 12289</text>
+
+  <g stroke="#57606a" stroke-width="1.5" fill="none">
+    <path d="M 560 134 V 144" marker-end="url(#a)"/>
+    <path d="M 560 188 V 198" marker-end="url(#a)"/>
+    <path d="M 410 150 H 430 V 113 H 453" marker-end="url(#a)"/>
+    <path d="M 455 260 H 380 V 202" marker-end="url(#a)"/>
+    <path d="M 410 185 H 440 V 230 H 453" marker-end="url(#a)"/>
+  </g>
+  <text x="418" y="276" font-size="11" fill="#57606a">write back</text>
+  <text x="414" y="180" font-size="11" fill="#57606a">x[j]</text>
+
+  <text x="445" y="332" font-size="12">7 stages × 64 butterflies = <tspan font-weight="600">448 cycles</tspan></text>
+
+  <!-- Output to FIFO -->
+  <path d="M 350 200 V 375 H 708" stroke="#57606a" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+  <text x="560" y="368" text-anchor="middle" font-size="11" fill="#57606a">results in order; hold while FIFO full</text>
+
+  <!-- FIFO -->
+  <rect x="710" y="200" width="70" height="200" rx="6" fill="#ffffff" stroke="#8c959f" stroke-dasharray="4 3"/>
+  <text x="745" y="222" text-anchor="middle" font-weight="600" font-size="12">Async</text>
+  <text x="745" y="238" text-anchor="middle" font-weight="600" font-size="12">FIFO</text>
+  <text x="745" y="260" text-anchor="middle" font-size="11" fill="#57606a">64 × 16</text>
+  <text x="745" y="274" text-anchor="middle" font-size="11" fill="#57606a">dual-port</text>
+  <text x="745" y="288" text-anchor="middle" font-size="11" fill="#57606a">SRAM</text>
+  <text x="745" y="312" text-anchor="middle" font-size="11" fill="#57606a">Gray</text>
+  <text x="745" y="326" text-anchor="middle" font-size="11" fill="#57606a">pointers,</text>
+  <text x="745" y="340" text-anchor="middle" font-size="11" fill="#57606a">2-FF bus</text>
+  <text x="745" y="354" text-anchor="middle" font-size="11" fill="#57606a">sync</text>
+  <path d="M 780 300 H 808" stroke="#57606a" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+
+  <!-- clk3 -->
+  <rect x="810" y="260" width="130" height="80" rx="6" fill="#ffffff" stroke="#b07a2f"/>
+  <text x="875" y="286" text-anchor="middle" font-weight="600">Output</text>
+  <text x="875" y="304" text-anchor="middle" font-size="11" fill="#57606a">read while not empty;</text>
+  <text x="875" y="318" text-anchor="middle" font-size="11" fill="#57606a">empty flag delayed 2</text>
+  <text x="875" y="332" text-anchor="middle" font-size="11" fill="#57606a">to match SRAM read</text>
+  <path d="M 875 340 V 380" stroke="#57606a" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+  <text x="875" y="398" text-anchor="middle" font-size="12">out_data, out_valid</text>
+
+  <text x="10" y="450" font-size="11" fill="#57606a">Dashed boxes cross clock domains. Only control signals (sreq, dack, Gray pointers) pass through synchronizers; data is held stable or read from SRAM.</text>
+</svg>

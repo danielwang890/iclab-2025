@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#1f2328">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
+    </marker>
+  </defs>
+  <rect width="960" height="500" fill="#ffffff"/>
+
+  <!-- FSM -->
+  <rect x="40" y="16" width="900" height="38" rx="6" fill="#f6f8fa" stroke="#8c959f"/>
+  <text x="56" y="40"><tspan font-weight="600">Control FSM (multi-cycle):</tspan> IF0 / IF1 → ID → EXE → SAVE · load path · store path · branch · refill states</text>
+  <text x="924" y="40" text-anchor="end" font-size="12" fill="#57606a">IO_stall low 1 cycle per instruction</text>
+
+  <!-- PC -->
+  <rect x="50" y="110" width="120" height="60" rx="6" fill="#ffffff" stroke="#4a78b5"/>
+  <text x="110" y="135" text-anchor="middle" font-weight="600">PC</text>
+  <text x="110" y="153" text-anchor="middle" font-size="11" fill="#57606a">+1 / branch / jump</text>
+
+  <!-- SRAM -->
+  <rect x="210" y="86" width="210" height="234" rx="8" fill="#eef4fb" stroke="#4a78b5"/>
+  <text x="315" y="106" text-anchor="middle" font-weight="600" fill="#2f5a8f">SRAM 256 × 16</text>
+  <rect x="225" y="118" width="180" height="88" rx="6" fill="#ffffff" stroke="#4a78b5"/>
+  <text x="315" y="140" text-anchor="middle" font-weight="600">Instruction block</text>
+  <text x="315" y="158" text-anchor="middle" font-size="12">128 words, addr[7] = 1</text>
+  <text x="315" y="176" text-anchor="middle" font-size="11" fill="#57606a">tag register: addr[13:8]</text>
+  <rect x="225" y="218" width="180" height="88" rx="6" fill="#ffffff" stroke="#4a78b5"/>
+  <text x="315" y="240" text-anchor="middle" font-weight="600">Data block</text>
+  <text x="315" y="258" text-anchor="middle" font-size="12">128 words, addr[7] = 0</text>
+  <text x="315" y="276" text-anchor="middle" font-size="11" fill="#57606a">tag register: addr[13:8]</text>
+
+  <!-- Decode, regfile, ALU, addr -->
+  <rect x="470" y="110" width="130" height="60" rx="6" fill="#ffffff" stroke="#4a78b5"/>
+  <text x="535" y="135" text-anchor="middle" font-weight="600">Instruction reg.</text>
+  <text x="535" y="153" text-anchor="middle" font-size="11" fill="#57606a">decode</text>
+
+  <rect x="470" y="220" width="130" height="85" rx="6" fill="#ffffff" stroke="#4a78b5"/>
+  <text x="535" y="250" text-anchor="middle" font-weight="600">Register file</text>
+  <text x="535" y="268" text-anchor="middle" font-size="12">16 × 16-bit</text>
+  <text x="535" y="285" text-anchor="middle" font-size="11" fill="#57606a">core_r0 – core_r15</text>
+
+  <rect x="650" y="110" width="140" height="60" rx="6" fill="#ffffff" stroke="#4a78b5"/>
+  <text x="720" y="135" text-anchor="middle" font-weight="600">ALU</text>
+  <text x="720" y="153" text-anchor="middle" font-size="11" fill="#57606a">ADD SUB SLT MULT</text>
+
+  <rect x="650" y="230" width="140" height="60" rx="6" fill="#ffffff" stroke="#4a78b5"/>
+  <text x="720" y="255" text-anchor="middle" font-weight="600">Address</text>
+  <text x="720" y="273" text-anchor="middle" font-size="11" fill="#57606a">(rs + imm)·2 + 0x1000</text>
+
+  <!-- AXI -->
+  <rect x="210" y="380" width="580" height="66" rx="8" fill="#f3effa" stroke="#7a5cb0"/>
+  <text x="500" y="402" text-anchor="middle" font-weight="600" fill="#5a3e8f">AXI4 master</text>
+  <text x="500" y="421" text-anchor="middle" font-size="11" fill="#57606a">read ch. 1: instruction refill, ARLEN = 127    ·    read ch. 0: data refill, ARLEN = 127</text>
+  <text x="500" y="437" text-anchor="middle" font-size="11" fill="#57606a">write: single beat (AWLEN = 0), write-through</text>
+
+  <!-- DRAMs -->
+  <rect x="830" y="150" width="110" height="60" rx="6" fill="#eef7ee" stroke="#4a8f57"/>
+  <text x="885" y="175" text-anchor="middle" font-weight="600">DRAM_inst</text>
+  <text x="885" y="193" text-anchor="middle" font-size="11" fill="#57606a">read only</text>
+  <rect x="830" y="300" width="110" height="60" rx="6" fill="#eef7ee" stroke="#4a8f57"/>
+  <text x="885" y="325" text-anchor="middle" font-weight="600">DRAM_data</text>
+  <text x="885" y="343" text-anchor="middle" font-size="11" fill="#57606a">read / write</text>
+
+  <g stroke="#57606a" stroke-width="1.5" fill="none">
+    <path d="M 170 140 H 223" marker-end="url(#a)"/>
+    <path d="M 405 140 H 468" marker-end="url(#a)"/>
+    <path d="M 535 170 V 218" marker-end="url(#a)"/>
+    <path d="M 600 240 H 625 V 150 H 648" marker-end="url(#a)"/>
+    <path d="M 720 170 V 196 H 580 V 218" marker-end="url(#a)"/>
+    <path d="M 600 280 H 648" marker-end="url(#a)"/>
+    <path d="M 405 285 H 468" marker-end="url(#a)"/>
+    <path d="M 720 290 V 350 H 340 V 308" marker-end="url(#a)"/>
+    <path d="M 760 290 V 378" marker-end="url(#a)"/>
+    <path d="M 535 305 V 378" marker-end="url(#a)"/>
+    <path d="M 240 378 V 360 H 190 V 185 H 223" marker-end="url(#a)"/>
+    <path d="M 290 378 V 308" marker-end="url(#a)"/>
+    <path d="M 790 398 H 806 V 180 H 828" marker-end="url(#a)" marker-start="url(#a)"/>
+    <path d="M 790 428 H 816 V 330 H 828" marker-end="url(#a)" marker-start="url(#a)"/>
+  </g>
+  <g font-size="11" fill="#57606a">
+    <text x="612" y="188" text-anchor="middle">write back</text>
+    <text x="436" y="278" text-anchor="middle">load</text>
+    <text x="560" y="344" text-anchor="middle">hit: read / update data block</text>
+    <text x="754" y="372" text-anchor="end">miss / store</text>
+    <text x="541" y="370">rt</text>
+    <text x="150" y="270" text-anchor="middle">128-beat</text>
+    <text x="150" y="284" text-anchor="middle">refill</text>
+    <text x="296" y="372">refill</text>
+  </g>
+
+  <text x="40" y="484" font-size="11" fill="#57606a">No pipeline. R-type and load instructions start the next fetch in their write-back cycle, so they skip IF0.</text>
+</svg>

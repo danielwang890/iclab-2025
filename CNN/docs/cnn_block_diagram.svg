@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#1f2328">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
+    </marker>
+  </defs>
+  <rect width="960" height="560" fill="#ffffff"/>
+
+  <!-- Input registers -->
+  <rect x="20" y="20" width="210" height="300" rx="8" fill="#f6f8fa" stroke="#8c959f"/>
+  <text x="36" y="42" font-weight="600">Input registers</text>
+  <rect x="36" y="56" width="178" height="74" rx="6" fill="#ffffff" stroke="#8c959f"/>
+  <text x="125" y="78" text-anchor="middle" font-weight="600">Image 8×8 ×2</text>
+  <text x="125" y="96" text-anchor="middle" font-size="11" fill="#57606a">border registers reload from</text>
+  <text x="125" y="110" text-anchor="middle" font-size="11" fill="#57606a">interior: padding by muxing</text>
+  <rect x="36" y="142" width="178" height="50" rx="6" fill="#ffffff" stroke="#8c959f"/>
+  <text x="125" y="164" text-anchor="middle" font-weight="600">Kernels 3×3 ×4</text>
+  <text x="125" y="181" text-anchor="middle" font-size="11" fill="#57606a">FP32</text>
+  <rect x="36" y="204" width="178" height="50" rx="6" fill="#ffffff" stroke="#8c959f"/>
+  <text x="125" y="226" text-anchor="middle" font-weight="600">FC weights, biases</text>
+  <text x="125" y="243" text-anchor="middle" font-size="11" fill="#57606a">5×8 + 3×5</text>
+  <rect x="36" y="266" width="178" height="42" rx="6" fill="#ffffff" stroke="#8c959f"/>
+  <text x="125" y="292" text-anchor="middle" font-size="12">capacity, costs (task 1)</text>
+
+  <!-- Shared FP datapath -->
+  <rect x="270" y="20" width="670" height="300" rx="8" fill="#eef4fb" stroke="#4a78b5"/>
+  <text x="286" y="42" font-weight="600" fill="#2f5a8f">Shared FP32 datapath (DesignWare units, reused by every layer)</text>
+
+  <rect x="290" y="60" width="130" height="110" rx="6" fill="#ffffff" stroke="#4a78b5"/>
+  <text x="355" y="92" text-anchor="middle" font-weight="600">9 × fp_mult</text>
+  <text x="355" y="112" text-anchor="middle" font-size="11" fill="#57606a">one 3×3 window</text>
+  <text x="355" y="126" text-anchor="middle" font-size="11" fill="#57606a">or one FC row</text>
+  <text x="355" y="146" text-anchor="middle" font-size="11" fill="#57606a">9th: 0.01·x (Leaky ReLU)</text>
+
+  <rect x="450" y="60" width="130" height="110" rx="6" fill="#ffffff" stroke="#4a78b5"/>
+  <text x="515" y="92" text-anchor="middle" font-weight="600">4 × fp_sum3</text>
+  <text x="515" y="112" text-anchor="middle" font-size="11" fill="#57606a">3 + 1 adder tree</text>
+  <text x="515" y="126" text-anchor="middle" font-size="11" fill="#57606a">9 products (+ bias)</text>
+  <text x="515" y="140" text-anchor="middle" font-size="11" fill="#57606a">→ 1 sum per cycle</text>
+
+  <rect x="610" y="60" width="130" height="110" rx="6" fill="#ffffff" stroke="#4a78b5"/>
+  <text x="675" y="92" text-anchor="middle" font-weight="600">fp_addsub</text>
+  <text x="675" y="112" text-anchor="middle" font-size="11" fill="#57606a">add 2nd input channel</text>
+  <text x="675" y="126" text-anchor="middle" font-size="11" fill="#57606a">to stored partial;</text>
+  <text x="675" y="140" text-anchor="middle" font-size="11" fill="#57606a">activation terms</text>
+
+  <rect x="770" y="60" width="150" height="110" rx="6" fill="#ffffff" stroke="#4a78b5"/>
+  <text x="845" y="92" text-anchor="middle" font-weight="600">fp_cmp</text>
+  <text x="845" y="112" text-anchor="middle" font-size="11" fill="#57606a">running max of each</text>
+  <text x="845" y="126" text-anchor="middle" font-size="11" fill="#57606a">3×3 pooling region</text>
+  <text x="845" y="140" text-anchor="middle" font-size="11" fill="#57606a">(task 1: best subset)</text>
+
+  <rect x="290" y="200" width="290" height="100" rx="6" fill="#ffffff" stroke="#4a78b5"/>
+  <text x="435" y="224" text-anchor="middle" font-weight="600">6×6 partial-sum store</text>
+  <text x="435" y="244" text-anchor="middle" font-size="11" fill="#57606a">holds the 1st input channel's convolution;</text>
+  <text x="435" y="258" text-anchor="middle" font-size="11" fill="#57606a">the summed 6×6 map is never stored</text>
+  <text x="435" y="280" text-anchor="middle" font-size="11" fill="#57606a">(task 1: per-kernel output sums)</text>
+
+  <rect x="610" y="200" width="130" height="100" rx="6" fill="#ffffff" stroke="#4a78b5"/>
+  <text x="675" y="232" text-anchor="middle" font-weight="600">fp_exp</text>
+  <text x="675" y="252" text-anchor="middle" font-size="11" fill="#57606a">tanh, swish,</text>
+  <text x="675" y="266" text-anchor="middle" font-size="11" fill="#57606a">softmax</text>
+
+  <rect x="770" y="200" width="150" height="100" rx="6" fill="#ffffff" stroke="#4a78b5"/>
+  <text x="845" y="232" text-anchor="middle" font-weight="600">fp_div</text>
+  <text x="845" y="252" text-anchor="middle" font-size="11" fill="#57606a">activation quotient,</text>
+  <text x="845" y="266" text-anchor="middle" font-size="11" fill="#57606a">softmax outputs</text>
+
+  <g stroke="#57606a" stroke-width="1.5" fill="none">
+    <path d="M 230 115 H 288" marker-end="url(#a)"/>
+    <path d="M 420 115 H 448" marker-end="url(#a)"/>
+    <path d="M 580 115 H 608" marker-end="url(#a)"/>
+    <path d="M 740 115 H 768" marker-end="url(#a)"/>
+    <path d="M 515 170 V 198" marker-end="url(#a)"/>
+    <path d="M 560 200 V 185 H 640 V 172" marker-end="url(#a)"/>
+    <path d="M 740 250 H 768" marker-end="url(#a)"/>
+    <path d="M 675 170 V 198" marker-end="url(#a)"/>
+  </g>
+  <text x="600" y="181" font-size="11" fill="#57606a">partial</text>
+
+  <!-- Schedule -->
+  <text x="20" y="356" font-weight="600">Schedule (task 0): what the shared units do, phase by phase</text>
+  <g font-size="12">
+    <rect x="20" y="368" width="150" height="62" rx="5" fill="#dbe7f5" stroke="#4a78b5"/>
+    <text x="95" y="390" text-anchor="middle" font-weight="600">Conv 1-1</text>
+    <text x="95" y="406" text-anchor="middle" font-size="11">img0 × k1-1, store</text>
+    <text x="95" y="420" text-anchor="middle" font-size="11" fill="#57606a">starts during input</text>
+
+    <rect x="175" y="368" width="150" height="62" rx="5" fill="#dbe7f5" stroke="#4a78b5"/>
+    <text x="250" y="390" text-anchor="middle" font-weight="600">Conv 1-2</text>
+    <text x="250" y="406" text-anchor="middle" font-size="11">img1 × k1-2, add,</text>
+    <text x="250" y="420" text-anchor="middle" font-size="11">max-pool ch. 1</text>
+
+    <rect x="330" y="368" width="150" height="62" rx="5" fill="#dbe7f5" stroke="#4a78b5"/>
+    <text x="405" y="390" text-anchor="middle" font-weight="600">Conv 2-1</text>
+    <text x="405" y="406" text-anchor="middle" font-size="11">img0 × k2-1, store</text>
+
+    <rect x="485" y="368" width="150" height="62" rx="5" fill="#dbe7f5" stroke="#4a78b5"/>
+    <text x="560" y="390" text-anchor="middle" font-weight="600">Conv 2-2</text>
+    <text x="560" y="406" text-anchor="middle" font-size="11">img1 × k2-2, add,</text>
+    <text x="560" y="420" text-anchor="middle" font-size="11">max-pool ch. 2</text>
+
+    <rect x="640" y="368" width="96" height="62" rx="5" fill="#f3effa" stroke="#7a5cb0"/>
+    <text x="688" y="390" text-anchor="middle" font-weight="600">Activation</text>
+    <text x="688" y="406" text-anchor="middle" font-size="11">tanh / swish</text>
+    <text x="688" y="420" text-anchor="middle" font-size="11">8 values</text>
+
+    <rect x="741" y="368" width="62" height="62" rx="5" fill="#eef7ee" stroke="#4a8f57"/>
+    <text x="772" y="390" text-anchor="middle" font-weight="600">FC1</text>
+    <text x="772" y="406" text-anchor="middle" font-size="11">8 → 5</text>
+    <text x="772" y="420" text-anchor="middle" font-size="11">LReLU</text>
+
+    <rect x="808" y="368" width="62" height="62" rx="5" fill="#eef7ee" stroke="#4a8f57"/>
+    <text x="839" y="390" text-anchor="middle" font-weight="600">FC2</text>
+    <text x="839" y="406" text-anchor="middle" font-size="11">5 → 3</text>
+    <text x="839" y="420" text-anchor="middle" font-size="11">+ exp</text>
+
+    <rect x="875" y="368" width="65" height="62" rx="5" fill="#eef7ee" stroke="#4a8f57"/>
+    <text x="907" y="390" text-anchor="middle" font-weight="600">Softmax</text>
+    <text x="907" y="406" text-anchor="middle" font-size="11">sum3,</text>
+    <text x="907" y="420" text-anchor="middle" font-size="11">3 divides</text>
+  </g>
+  <text x="20" y="452" font-size="11" fill="#57606a">Each convolution phase is 36 windows, one 3×3 window per cycle.</text>
+
+  <text x="20" y="490" font-weight="600">Task 1</text>
+  <text x="70" y="490" font-size="12">While the input streams, one of the 15 non-empty kernel subsets is checked against the capacity per cycle.</text>
+  <text x="70" y="508" font-size="12">Convolution accumulates each kernel's 36 outputs into one sum; then each feasible subset is summed (fp_sum3)</text>
+  <text x="70" y="526" font-size="12">and compared (fp_cmp) with a running best that starts at 0, so the empty mask wins if every sum is negative.</text>
+</svg>
